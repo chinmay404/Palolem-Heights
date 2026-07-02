@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Palolem Heights — design tokens (market-calibrated, see docs/01)
+   Light-led warm neutrals in the Aman/Singita register: ivory ground,
+   soft-black ink, deep palm green as the brand's dark interlude, accent
+   colour nearly absent. Serif = Cardo (garalde), sans = Hanken Grotesk.
+──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* daylight (default) */
+  --bg: oklch(0.951 0.011 85);            /* warm ivory                    */
+  --surface: oklch(0.925 0.013 85);       /* stone band                    */
+  --surface-high: oklch(0.898 0.015 85);
+  --ink: oklch(0.3 0.012 100);            /* soft black                    */
+  --muted: oklch(0.46 0.015 100);
+  --primary: oklch(0.33 0.052 155);       /* deep palm green (fills/links) */
+  --primary-deep: oklch(0.26 0.045 155);
+  --accent: oklch(0.58 0.115 70);         /* saffron — tiny doses only     */
+  --accent-deep: oklch(0.5 0.11 65);
+  --sea: oklch(0.52 0.055 210);
+  --danger: oklch(0.5 0.13 35);
+  --hairline: oklch(0.3 0.012 100 / 0.18);
+
+  /* night interlude (footer, image veils) */
+  --night: oklch(0.21 0.028 150);
+  --night-high: oklch(0.26 0.032 150);
+  --ink-night: oklch(0.94 0.012 95);
+  --muted-night: oklch(0.74 0.02 110);
+  --hairline-night: oklch(0.94 0.012 95 / 0.18);
+
+  /* legacy aliases (booking/admin surfaces) — same light system */
+  --bg-day: var(--bg);
+  --surface-day: var(--surface);
+  --ink-day: var(--ink);
+  --muted-day: var(--muted);
+  --hairline-day: var(--hairline);
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* z-scale: dropdown < sticky < veil < modal < toast */
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-veil: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-high: var(--surface-high);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-sea: var(--sea);
+  --color-danger: var(--danger);
+  --color-hairline: var(--hairline);
+  --color-night: var(--night);
+  --color-night-high: var(--night-high);
+  --color-ink-night: var(--ink-night);
+  --color-muted-night: var(--muted-night);
+  --color-hairline-night: var(--hairline-night);
+  --color-bg-day: var(--bg-day);
+  --color-surface-day: var(--surface-day);
+  --color-ink-day: var(--ink-day);
+  --color-muted-day: var(--muted-day);
+  --color-hairline-day: var(--hairline-day);
+
+  --font-display: var(--font-cardo);
+  --font-sans: var(--font-hanken);
+
+  /* restrained fluid scale — luxury sites sit near 40–64px display */
+  --text-display: clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem);
+  --text-title: clamp(1.875rem, 1.3rem + 1.9vw, 3rem);
+  --text-heading: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: oklch(0.33 0.052 155 / 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ── tracked-caps label — the hotel register's small voice ── */
+.label-caps {
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ── buttons: rectangular, 1px, tracked caps — never pills ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition:
+    background-color 0.35s var(--ease-out-expo),
+    border-color 0.35s var(--ease-out-expo),
+    color 0.35s var(--ease-out-expo);
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-solid {
+  background: var(--primary);
+  color: var(--ink-night);
+}
+
+.btn-solid:hover:not(:disabled) {
+  background: var(--primary-deep);
+}
+
+.btn-ghost {
+  border-color: var(--hairline);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.btn-ghost-night {
+  border-color: var(--hairline-night);
+  color: var(--ink-night);
+  background: transparent;
+}
+
+.btn-ghost-night:hover:not(:disabled) {
+  border-color: var(--ink-night);
+  background: oklch(0.94 0.012 95 / 0.08);
+}
+
+.btn-solid-night {
+  background: var(--ink-night);
+  color: var(--night);
+}
+
+.btn-solid-night:hover:not(:disabled) {
+  background: oklch(1 0 0);
+}
+
+/* ── quiet image hover (inside an overflow-hidden frame) ── */
+.img-zoom {
+  transition: transform 0.9s var(--ease-out-expo);
+}
+
+.img-frame:hover .img-zoom {
+  transform: scale(1.045);
+}
+
+/* ── photography grade ── */
+.photo-grade {
+  filter: saturate(0.94) contrast(1.02);
+}
+
+/* ── nav underline draw ── */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ── long-form prose (legal pages) ── */
+.prose-day {
+  max-width: 66ch;
+}
+
+.prose-day h2 {
+  font-family: var(--font-cardo), serif;
+  font-size: 1.5rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+.prose-day p,
+.prose-day li {
+  margin: 0.75rem 0;
+  color: var(--ink);
+}
+
+.prose-day ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,19 @@
+# archived old site mirror — reference only, never deploy
+Palolem heights old/
+
+# dependencies / builds
+node_modules/
+.next/
+out/
+build/
+
+# env & secrets
+.env
+.env.local
+.env*.local
+
+# misc
+.DS_Store
+*.log
+.vercel
+*.tsbuildinfo
