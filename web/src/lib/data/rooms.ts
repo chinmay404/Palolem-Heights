@@ -17,7 +17,15 @@ type RoomRow = {
   sort_order: number;
 };
 
+// Photos ship in code (new ones land here before the DB row is updated);
+// the DB list leads, code images that it lacks are appended.
+function mergeImages(slug: string, dbImages: string[]) {
+  const code = fallbackRooms.find((r) => r.slug === slug)?.images ?? [];
+  return [...dbImages, ...code.filter((i) => !dbImages.includes(i))];
+}
+
 function toRoomType(row: RoomRow): RoomType {
+  const dbImages = Array.isArray(row.images) ? (row.images as string[]) : [];
   return {
     id: row.id,
     slug: row.slug,
@@ -29,7 +37,7 @@ function toRoomType(row: RoomRow): RoomType {
     totalUnits: row.total_units,
     sizeLabel: row.size_label ?? "",
     features: Array.isArray(row.features) ? (row.features as string[]) : [],
-    images: Array.isArray(row.images) ? (row.images as string[]) : [],
+    images: mergeImages(row.slug, dbImages),
     sortOrder: row.sort_order,
   };
 }

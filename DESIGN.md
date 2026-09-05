@@ -46,9 +46,20 @@ Display ceiling 4.25rem (luxury sites sit at 40–64px — big type is mid-marke
 3. **Slim availability bar** on the hero base (Check-in / Check-out / Guests / Check availability) — hairline, translucent night, → `/book`.
 4. **Lamplit sign** (`sign-lamplight.jpg`) as the reservations-band image; facade in "the house" section.
 
+## Components added 2026-09-05
+
+- **Mobile sheet** — the menu is a Radix Dialog sliding from the right on `--ease-drawer` (420ms in / 300ms out); focus-trapped, Esc closes.
+- **Reserve bar** — phones only; hairline night strip (WhatsApp | Check availability) that rises after the first screen, 300ms `--ease-out`.
+- **Lightbox** — Radix Dialog, scale .96 + opacity 250ms; arrow keys; used on room pages, `/the-house`, `/gallery`.
+- **FAQ accordion** — Radix Accordion, hairline rows, plus-to-minus, 240ms (the only height animation).
+- **Spec rows** (`.spec-row`) — term left / detail right between hairlines, everywhere a fact table appears.
+- **Availability bar** — the hero strip carries real date inputs + guests and hands off to `/book`.
+- **Page hero** — inner pages open with breadcrumbs → kicker → title → intro, ivory or photographic (night) register.
+- shadcn/ui pattern: Radix primitives via `radix-ui`, `cn()` in `src/lib/utils.ts`, `components.json`; primitives styled to these tokens, never shadcn defaults.
+
 ## Motion
 
-Slow, subtle, felt-not-seen: 300ms–1.1s, `cubic-bezier(0.23,1,0.32,1)`. Hero: word-mask rise + slow zoom-settle. Scroll reveals arm **only after the user's first scroll** (headless renderers/crawlers always see full content); clip-unveils for imagery; no parallax gimmicks, no bounce, no magnetic buttons. Full `prefers-reduced-motion` fallbacks.
+Slow, subtle, felt-not-seen: 300ms–1.1s, `cubic-bezier(0.23,1,0.32,1)`. Hero: word-mask rise + slow zoom-settle. Scroll reveals arm **only after the user's first scroll** (headless renderers/crawlers always see full content); clip-unveils for imagery; no parallax gimmicks, no bounce, no magnetic buttons. Native scrolling only — no smooth-scroll library (Lenis was removed 2026-09-05: it fought skip links, anchors and scroll restoration). Full per-component `prefers-reduced-motion` fallbacks, never a global duration override.
 
 ## Layout
 

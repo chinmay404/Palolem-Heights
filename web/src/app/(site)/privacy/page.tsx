@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: "How Palolem Heights handles your data.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

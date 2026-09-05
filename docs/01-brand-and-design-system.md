@@ -29,7 +29,7 @@ Pill buttons + saturated CTA fills, price-first room cards, chip clouds, dark-dr
 
 ## Motion language
 
-Felt, not seen (the Aman register): 300ms–1.1s color/transform fades on `cubic-bezier(0.23,1,0.32,1)`; hero word-mask rise + slow zoom settle; clip-unveils on imagery; quiet 1.045 image hover zooms; Lenis smooth scroll. Scroll reveals arm only after the user's first real scroll, so crawlers, print and headless renderers always see full content. Full `prefers-reduced-motion` fallbacks.
+Felt, not seen (the Aman register): 300ms–1.1s color/transform fades on `cubic-bezier(0.23,1,0.32,1)`; hero word-mask rise + slow zoom settle; clip-unveils on imagery; quiet 1.045 image hover zooms; native scrolling (Lenis removed 2026-09-05 — it fought programmatic scrolls and hijacks the most frequent action on the site). Scroll reveals arm only after the user's first real scroll, so crawlers, print and headless renderers always see full content. Full `prefers-reduced-motion` fallbacks.
 
 ## Voice & copy rules
 

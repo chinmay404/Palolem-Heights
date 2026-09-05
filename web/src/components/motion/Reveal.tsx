@@ -16,9 +16,11 @@ type RevealProps = {
 };
 
 // Progressive reveal: server-rendered VISIBLE (no-JS and crawlers see
-// everything). After hydration, elements still below the fold are hidden in a
-// single 0-duration step, then animate in when scrolled into view. Elements
-// already on screen at mount never flicker.
+// everything). After the user's first scroll, elements still below the fold
+// are hidden in a single 0-duration step, then animate in when scrolled into
+// view. Fail-open rule: anything the viewport has already passed — a jump via
+// anchor, End key, or smooth-scroll interpolation — is shown immediately, so a
+// reveal can never become a content-availability dependency.
 export function Reveal({
   children,
   className,
@@ -29,24 +31,36 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-12% 0px -8% 0px" });
   const [armed, setArmed] = useState(false);
+  const [passed, setPassed] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    // Arm only on the user's first real scroll: headless renderers, crawlers
-    // and print never scroll, so for them nothing is ever hidden. Content on
-    // screen at that moment never flickers.
-    const arm = () => {
+    let armedNow = false;
+    const check = () => {
       const r = el.getBoundingClientRect();
       const onScreen = r.top < window.innerHeight && r.bottom > 0;
-      if (!onScreen) setArmed(true);
+      if (!armedNow) {
+        // first scroll: hide only what is entirely off screen right now
+        armedNow = true;
+        if (!onScreen) setArmed(true);
+        else {
+          window.removeEventListener("scroll", check);
+          return;
+        }
+      }
+      // already passed (top above the fold's bottom) → show, stop listening
+      if (r.top < window.innerHeight) {
+        setPassed(true);
+        window.removeEventListener("scroll", check);
+      }
     };
-    window.addEventListener("scroll", arm, { once: true, passive: true });
-    return () => window.removeEventListener("scroll", arm);
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
   }, []);
 
-  const hidden = armed && !inView;
+  const hidden = armed && !inView && !passed;
 
   const hiddenState = clip
     ? { opacity: 1, y: 0, clipPath: "inset(100% 0% 0% 0%)", scale: 1.1 }

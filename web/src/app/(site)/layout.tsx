@@ -1,6 +1,7 @@
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ReserveBar } from "@/components/layout/ReserveBar";
 
 export default function SiteLayout({
   children,
@@ -14,9 +15,18 @@ export default function SiteLayout({
       <noscript>
         <style>{`[data-hero-anim]{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
+      <a
+        href="#main"
+        className="label-caps sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-toast) focus:bg-bg focus:px-4 focus:py-3 focus:text-ink"
+      >
+        Skip to content
+      </a>
       <Header />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1 pb-16 lg:pb-0">
+        {children}
+      </main>
       <Footer />
+      <ReserveBar />
     </Providers>
   );
 }

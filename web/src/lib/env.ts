@@ -17,3 +17,16 @@ export const siteUrl =
 export const resendApiKey = process.env.RESEND_API_KEY ?? "";
 export const bookingNotifyEmail = process.env.BOOKING_NOTIFY_EMAIL ?? "";
 export const isEmailConfigured = Boolean(resendApiKey);
+
+// Booking engine mode. "ota" shows the under-work panel on /book and sends
+// guests to Booking.com / MakeMyTrip / WhatsApp; "live" runs the request-to-
+// book flow. Defaults to "ota" until the owner flips it, because a live flow
+// with an unreachable database is worse than an honest panel.
+export const bookingMode: "ota" | "live" =
+  process.env.NEXT_PUBLIC_BOOKING_MODE === "live" ? "live" : "ota";
+
+// Search Console / Bing verification tokens, if the owner has them.
+export const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "";
+export const bingSiteVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "";

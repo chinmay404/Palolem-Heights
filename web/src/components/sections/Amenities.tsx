@@ -4,11 +4,11 @@ import { Reveal } from "@/components/motion/Reveal";
 const PILLARS = [
   {
     title: "A kitchen of your own",
-    body: "Kettle, hob, utensils, fridge. Cook eggs at midnight, brew chai at dawn, keep the beer cold — long stays feel like living here, not visiting.",
+    body: "Hob, kettle, utensils, fridge. Cook eggs at midnight, brew chai at dawn, keep the beer cold — long stays feel like living here, not visiting.",
   },
   {
     title: "A pool without strangers",
-    body: "Stone-walled and private to the house. No swim-up bar, no queue for loungers — just water, shade and quiet.",
+    body: "Stone-walled, partly covered and private to the house. No swim-up bar, no queue for loungers — just water, shade and quiet.",
   },
   {
     title: "Rooms that work",
@@ -20,8 +20,9 @@ const FACTS = [
   ["Wi-Fi", "fast, everywhere"],
   ["Breakfast", "continental, included"],
   ["Parking", "free, on site"],
-  ["Pool", "private, in season lit at night"],
-  ["Concierge", "on WhatsApp, all day"],
+  ["Pool", "private · lit at night in season"],
+  ["Host", "on WhatsApp, all day"],
+  ["Check-in", "12:00 – 23:00 · out by 11:00"],
 ] as const;
 
 export function Amenities() {
@@ -49,28 +50,25 @@ export function Amenities() {
 
         <div className="md:col-span-6 md:col-start-7">
           <Reveal clip>
-            <div className="img-frame relative aspect-[3/4] overflow-hidden rounded-[2px] md:mt-6">
+            <div className="img-frame relative aspect-[5/4] overflow-hidden rounded-[2px] md:mt-6">
               <Image
-                src="/images/facade.jpg"
-                alt="The Palolem Heights house — four storeys of balconies above the palms"
+                src="/images/pool-wide.jpg"
+                alt="The private stone-clad pool at Palolem Heights under a woven ceiling"
                 fill
                 sizes="(min-width: 768px) 45vw, 100vw"
-                className="img-zoom photo-grade object-cover object-[50%_32%]"
+                className="img-zoom photo-grade object-cover"
               />
             </div>
             <p className="label-caps mt-3 text-muted">
-              The house · Nagarcem, Palolem
+              The pool · private to the house
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <dl className="mt-8">
               {FACTS.map(([term, detail]) => (
-                <div
-                  key={term}
-                  className="flex items-baseline justify-between gap-6 border-t border-hairline py-3.5 last:border-b"
-                >
+                <div key={term} className="spec-row">
                   <dt className="label-caps text-ink">{term}</dt>
-                  <dd className="text-sm text-muted">{detail}</dd>
+                  <dd className="text-right text-sm text-muted">{detail}</dd>
                 </div>
               ))}
             </dl>

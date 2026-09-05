@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description: "Booking terms for stays at Palolem Heights, Canacona, Goa.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

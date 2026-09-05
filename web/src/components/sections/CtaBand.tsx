@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { site, whatsappUrl, defaultWhatsappMessage } from "@/content/site";
+import { bookingMode } from "@/lib/env";
 
 export function CtaBand() {
   return (
@@ -14,8 +15,9 @@ export function CtaBand() {
               The hill is waiting. Pick your dates.
             </h2>
             <p className="mt-5 max-w-md text-[0.9375rem] text-muted-night">
-              Request your stay online and we confirm personally within 24
-              hours — or just message us, the kettle's already on.
+              {bookingMode === "live"
+                ? "Request your stay online and we confirm personally within 24 hours — or just message us, the kettle's already on."
+                : "Message us and a person confirms within the hour by day — or reserve on Booking.com or MakeMyTrip. Direct booking here is coming soon."}
             </p>
           </Reveal>
           <Reveal delay={0.12}>

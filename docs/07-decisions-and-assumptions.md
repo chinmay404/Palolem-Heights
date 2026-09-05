@@ -43,3 +43,41 @@ The audience is international but Palolem's visitors book in English; INR is wha
 4. **Reviews** — curated guest quotes table + Google Reviews link
 5. **Pro photography** + `next/image` blur placeholders regenerated
 6. Seasonal pricing (rate calendar table — schema note in migration comments)
+
+## Added 2026-09-05
+
+| # | Placeholder | Where to change |
+|---|---|---|
+| A9 | `site.geo` lat/lng is approximate | `src/content/site.ts` |
+| A10 | Explore distances/times are rounded; Butterfly Beach, Galgibaga, Chaudi, Cotigao, Netravali values are from general knowledge, not measured | `src/content/explore.ts` |
+| A11 | Airport/station times in `arrival.ts` are typical daytime estimates | `src/content/arrival.ts` |
+| A12 | FAQ states "backup power for essentials", "pool not heated", "UPI accepted" — confirm | `src/content/faq.ts` |
+| A13 | Supabase host in `.env.local` (`azmlcsntljjdbgonrvok.supabase.co`) does not resolve as of 2026-09-05 — project paused/deleted or URL changed; site runs in demo fallback until fixed | Supabase dashboard → `.env.local` |
+
+### D7 — Reveals fail open
+Scroll reveals hide only what is fully below the fold at the user's first scroll, and any element the viewport has already passed is shown immediately. Smooth-scroll libraries (Lenis) and anchor jumps otherwise leave content invisible.
+
+## Added 2026-09-05 (redesign + SEO + content pages)
+
+### D7 — Native scrolling, no Lenis
+Lenis fought programmatic scrolls (skip link, anchors, scroll restoration) and hijacks the most frequent action on the page. Removed; scroll-linked effects use Motion's `useScroll` on native scroll.
+
+### D8 — shadcn/ui pattern, not shadcn look
+Radix primitives (`radix-ui`), `cn()` and `components.json` are in place so future components can be added with the CLI, but every primitive is styled to DESIGN.md tokens. Accordion (FAQ), Dialog (lightbox, mobile sheet).
+
+### D9 — No fabricated social proof
+The reviews band links to Booking.com and Google. Real quotes go in only with the guest's permission.
+
+### D10 — Content in code, keyed by slug
+`explore.ts`, `faq.ts`, `arrival.ts`: one object drives page, sitemap, footer and structured data. Room photos in code are merged with DB photos so new images show before the DB row is edited.
+
+## ⚠️ New placeholders awaiting owner confirmation
+
+| # | Placeholder | Where |
+|---|---|---|
+| B1 | Map pin `site.geo` (approximate) | `src/content/site.ts` |
+| B2 | Distances/times on `/explore/*` and `/getting-here` are rounded from maps — verify | `src/content/explore.ts`, `arrival.ts` |
+| B3 | Ten suites (6 + 4) stated on `/the-house` and home | `HouseIntro.tsx`, `the-house/page.tsx` |
+| B4 | Pool "partly covered, lit in season, guests only", breakfast contents, pickup service, backup power | `faq.ts`, `Amenities.tsx`, `the-house/page.tsx` |
+| B5 | Kitchenette includes a hob | `faq.ts`, `the-house/page.tsx` |
+| B6 | Payment accepts UPI/cards | `seo.ts` Hotel schema, room page |

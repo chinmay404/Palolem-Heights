@@ -63,3 +63,16 @@ Source: `Palolem heights old/palolemheights.com/wp-content/uploads/`. Curated co
 > Breakfast: "Start your day on a delightful note with our delectable continental breakfast, served to perfection by our attentive and friendly staff."
 
 Policy text for `/terms` and `/privacy` is adapted from the old pages: direct bookings handled by the hotel; third-party bookings governed by the OTA's terms; no-show without notice may be cancelled; damage may incur charges.
+
+## Added 2026-09-05 (pulled from the live site's uploads)
+
+| Live file | New name | Use |
+|---|---|---|
+| `2024/10/DSC_4797-scaled.jpg` | `room-premium-5.jpg` | Premium gallery lead on /the-house (DSLR, best room shot) |
+| `2024/02/Premium_Rooms_Palolem_Heights-10.jpg` | `room-premium-6.jpg` | Premium gallery |
+| `2024/10/DSC_4862-1-scaled.jpg` | `room-balcony-6.jpg` | Balcony gallery / breakfast chapter |
+| `2024/02/Ultra_Premium_Rooms_Palolem_Heights26.jpg` | `room-balcony-7.jpg` | Balcony gallery |
+| `2024/02/WhatsApp-Image-2024-02-02…jpeg` | `pool-wide.jpg` | Pool at full width (watermark cropped); replaces the 570px `pool.jpg` in hero positions |
+| — | `og-default.jpg` | 1200×630 share image cut from the aerial |
+
+Every image in `public/images/` is now placed on at least one page (gallery covers the rest).

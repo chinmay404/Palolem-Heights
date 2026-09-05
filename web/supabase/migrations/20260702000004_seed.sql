@@ -16,7 +16,7 @@ values
     6,    -- ⚠️ placeholder unit count
     '26 m²',
     '["Air conditioning","Kitchenette with utensils","Fridge & dining area","Smart TV","Fast Wi-Fi","Ensuite bathroom & hot shower","Wardrobe & sofa","Continental breakfast"]'::jsonb,
-    '["/images/room-premium-1.jpg","/images/room-premium-2.jpg","/images/room-premium-3.jpg","/images/room-premium-4.jpg"]'::jsonb,
+    '["/images/room-premium-1.jpg","/images/room-premium-2.jpg","/images/room-premium-3.jpg","/images/room-premium-4.jpg","/images/room-premium-5.jpg","/images/room-premium-6.jpg"]'::jsonb,
     1
   ),
   (
@@ -29,6 +29,6 @@ values
     4,    -- ⚠️ placeholder unit count
     '30 m²',
     '["Private balcony","Hillside view","Air conditioning","Kitchenette with utensils","Fridge & dining area","Smart TV","Fast Wi-Fi","Ensuite bathroom & hot shower","Wardrobe & sofa","Continental breakfast"]'::jsonb,
-    '["/images/room-balcony-4.jpg","/images/room-balcony-3.jpg","/images/room-balcony-2.jpg","/images/room-balcony-5.jpg","/images/room-balcony-1.jpg"]'::jsonb,
+    '["/images/room-balcony-4.jpg","/images/room-balcony-3.jpg","/images/room-balcony-2.jpg","/images/room-balcony-5.jpg","/images/room-balcony-1.jpg","/images/room-balcony-6.jpg","/images/room-balcony-7.jpg"]'::jsonb,
     2
   );
