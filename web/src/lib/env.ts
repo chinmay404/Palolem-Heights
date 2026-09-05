@@ -11,8 +11,12 @@ export const supabaseAnonKey =
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://palolemheights.com";
+// Canonical origin, no trailing slash (a slash here becomes "//" in every
+// sitemap, canonical and OG URL). Production must be the www host, which is
+// where the apex redirects.
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.palolemheights.com"
+).replace(//+$/, "");
 
 export const resendApiKey = process.env.RESEND_API_KEY ?? "";
 export const bookingNotifyEmail = process.env.BOOKING_NOTIFY_EMAIL ?? "";
