@@ -16,7 +16,7 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 // where the apex redirects.
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.palolemheights.com"
-).replace(//+$/, "");
+).replace(/\/+$/, "");
 
 export const resendApiKey = process.env.RESEND_API_KEY ?? "";
 export const bookingNotifyEmail = process.env.BOOKING_NOTIFY_EMAIL ?? "";
