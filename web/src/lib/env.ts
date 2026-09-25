@@ -34,3 +34,11 @@ export const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "";
 export const bingSiteVerification =
   process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "";
+
+// Meta (Facebook) Pixel for ad attribution. Off under `next dev` so local
+// browsing doesn't pollute the owner's ad data; set the env var to "" to turn
+// it off in a deployment.
+export const metaPixelId =
+  process.env.NODE_ENV === "production"
+    ? (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1598701578704260")
+    : "";

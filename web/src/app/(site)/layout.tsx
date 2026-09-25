@@ -2,6 +2,8 @@ import { Providers } from "@/components/providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ReserveBar } from "@/components/layout/ReserveBar";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { metaPixelId } from "@/lib/env";
 
 export default function SiteLayout({
   children,
@@ -27,6 +29,7 @@ export default function SiteLayout({
       </main>
       <Footer />
       <ReserveBar />
+      <MetaPixel pixelId={metaPixelId} />
     </Providers>
   );
 }

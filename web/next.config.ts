@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      {
+        // Status URLs carry the guest's email; don't hand them to the next
+        // page as a referrer, where the Meta Pixel would report it. Listed
+        // last so it overrides the site-wide policy above.
+        source: "/booking/:path*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
     ];
   },
 };
