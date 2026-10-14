@@ -4,6 +4,7 @@ import Image from "next/image";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Reveal } from "@/components/motion/Reveal";
+import { HillFilm } from "@/components/sections/HillFilm";
 
 // The signature move: the page walks downhill from the suites to the sand.
 // A desktop altitude rail ticks from ~60 m to sea level as you scroll.
@@ -13,15 +14,15 @@ const STEPS = [
     altitude: "60 m above the sea",
     title: "Start in the canopy",
     body: "Your suite sits at the top of the walk — a kitchenette for morning chai, a fridge for mangoes, air-conditioning that hums low. Some doors open to a balcony over the palms.",
-    image: "/images/room-balcony-5.jpg",
+    image: "/images/balcony-room-3.jpg",
     alt: "A suite with the balcony door open to the palms of Canacona",
   },
   {
     altitude: "30 m above the sea",
     title: "Pause at the pool",
     body: "Halfway down, a stone-walled pool holds the day's heat at bay. It's private to the house, it's quiet, and in season we light it for evening swims.",
-    image: "/images/pool.jpg",
-    alt: "The private stone-clad swimming pool at Palolem Heights",
+    image: "/images/pool-lamplit.jpg",
+    alt: "The private stone-clad pool at Palolem Heights, lamplit under a timber ceiling",
   },
 ] as const;
 
@@ -107,23 +108,19 @@ export function Descent() {
         </div>
       </div>
 
-      {/* sea level: full-bleed finale */}
-      <div className="relative mt-28 h-[72vh] min-h-[420px] overflow-hidden bg-night">
-        <Image
-          src="/images/agonda-beach.jpg"
-          alt="An empty stretch of golden sand and surf in South Goa"
-          fill
-          sizes="100vw"
-          className="photo-grade object-cover"
-        />
+      {/* sea level: full-bleed finale — the drone film from the roof to the bay */}
+      <div className="relative mt-28 h-[78vh] min-h-[440px] overflow-hidden bg-night">
+        <div className="absolute inset-0">
+          <HillFilm />
+        </div>
         <div
-          className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-night/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-night/85 via-night/35 to-transparent"
           aria-hidden="true"
         />
-        <div className="absolute inset-x-0 bottom-0">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0">
           <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-10">
             <Reveal>
-              <p className="label-caps text-ink-night/70">Sea level</p>
+              <p className="label-caps text-ink-night/75">From the roof · Palolem bay</p>
               <p className="mt-3 max-w-[20ch] font-display text-(length:--text-title) leading-[1.15] text-ink-night">
                 Twelve minutes, door to sand.
               </p>

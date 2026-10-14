@@ -9,14 +9,18 @@ import { getRoomTypes } from "@/lib/data/rooms";
 import { formatINR } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Rooms & suites with kitchenette",
-  description:
-    "Two suite types at Palolem Heights, Canacona: the Premium Room and the Premium Room with Balcony. Kitchenette, AC, ensuite, breakfast included, from ₹4,500 a night. Live availability.",
-  path: "/rooms",
-  image: "/images/room-balcony-4.jpg",
-  imageAlt: "A suite at Palolem Heights with kitchenette and dining corner",
-});
+// Dynamic so the "from ₹…" line follows the rate set in /admin/rates.
+export async function generateMetadata(): Promise<Metadata> {
+  const rooms = await getRoomTypes();
+  const lowest = Math.min(...rooms.map((r) => r.basePriceInr));
+  return pageMetadata({
+    title: "Rooms & suites with kitchenette",
+    description: `Two suite types at Palolem Heights, Canacona: the Premium Room and the Premium Room with Balcony. Kitchenette, AC, ensuite, breakfast included, from ${formatINR(lowest)} a night.`,
+    path: "/rooms",
+    image: "/images/balcony-room-1.jpg",
+    imageAlt: "A suite at Palolem Heights with the balcony doors open to the palms",
+  });
+}
 
 export const revalidate = 300;
 

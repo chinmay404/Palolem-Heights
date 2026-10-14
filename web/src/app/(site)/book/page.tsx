@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Check availability & request your stay",
   description:
-    "Reserve a suite at Palolem Heights, Canacona — on WhatsApp, Booking.com or MakeMyTrip today, and directly on this site soon. Breakfast included, pay at the property.",
+    "Reserve a suite at Palolem Heights, Canacona directly on WhatsApp — a person confirms within the hour by day. Breakfast included, pay at the property.",
   path: "/book",
 });
 
@@ -52,7 +52,7 @@ export default async function BookPage({
         </h1>
         <p className="mt-3 max-w-lg text-muted-day">
           {underWork
-            ? "Direct booking on this site is nearly ready. For now, reserve by message or on the platforms below."
+            ? "Online booking on this site is nearly ready. For now, reserve directly with us on WhatsApp."
             : "Pick a room and dates, tell us who's coming, and we'll confirm personally — usually within hours."}
         </p>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -28,6 +29,11 @@ export default function GettingHerePage() {
         title="Getting here is half the holiday."
         intro="Two airports, two stations, one coast road. Tell us which and we will have a driver waiting with your name."
         crumbs={[{ name: "Getting here", path: "/getting-here" }]}
+        image={{
+          src: "/images/aerial-house-wide.jpg",
+          alt: "Palolem Heights from the air among the trees of Nagarcem, the lane and neighbouring roofs below",
+          position: "50% 45%",
+        }}
       />
 
       <div className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-10">
@@ -64,7 +70,7 @@ export default function GettingHerePage() {
           </section>
         ))}
 
-        <section className="border-y border-hairline py-16 md:py-20">
+        <section className="border-t border-hairline py-16 md:py-20">
           <div className="grid gap-10 md:grid-cols-12">
             <Reveal className="md:col-span-3">
               <h2 className="font-display text-(length:--text-heading) text-ink">
@@ -76,6 +82,46 @@ export default function GettingHerePage() {
                 <Reveal key={n.title} delay={i * 0.06}>
                   <h3 className="font-display text-xl text-ink">{n.title}</h3>
                   <p className="mt-2 text-[0.9375rem] text-muted">{n.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* wayfinding: what the guest sees on the final approach */}
+        <section className="border-b border-hairline py-16 md:py-20">
+          <div className="grid gap-10 md:grid-cols-12">
+            <Reveal className="md:col-span-3">
+              <h2 className="font-display text-(length:--text-heading) text-ink">
+                The last hundred metres
+              </h2>
+              <p className="mt-3 max-w-xs text-[0.9375rem] text-muted">
+                What you will see as the taxi turns off the lane, so you know
+                you are in the right place.
+              </p>
+            </Reveal>
+            <div className="grid gap-4 sm:grid-cols-3 md:col-span-8 md:col-start-5">
+              {[
+                { src: "/images/approach.jpg", alt: "The white four-storey house seen across the open ground from the lane", caption: "The house from the lane" },
+                { src: "/images/driveway.jpg", alt: "The drive along the side of the house, lined with palms", caption: "Up the drive" },
+                { src: "/images/entrance.jpg", alt: "The glass door to reception with potted palms either side", caption: "Reception door" },
+              ].map((p, i) => (
+                <Reveal key={p.src} clip delay={i * 0.06}>
+                  <figure>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[2px]">
+                      <Image
+                        src={p.src}
+                        alt={p.alt}
+                        fill
+                        sizes="(min-width: 768px) 22vw, (min-width: 640px) 33vw, 100vw"
+                        className="photo-grade object-cover"
+                      />
+                    </div>
+                    <figcaption className="label-caps mt-3 text-muted">
+                      <span className="tabular mr-2 text-ink">0{i + 1}</span>
+                      {p.caption}
+                    </figcaption>
+                  </figure>
                 </Reveal>
               ))}
             </div>

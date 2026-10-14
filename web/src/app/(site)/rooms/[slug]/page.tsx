@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { Lightbox } from "@/components/gallery/Lightbox";
 import { RoomBookingCard } from "@/components/booking/RoomBookingCard";
-import { OtaReserveCard } from "@/components/booking/OtaReserveCard";
+import { WhatsAppReserveCard } from "@/components/booking/WhatsAppReserveCard";
 import { bookingMode } from "@/lib/env";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { roomEditorial } from "@/content/rooms";
@@ -241,7 +241,7 @@ export default async function RoomPage({ params }: { params: Params }) {
             {bookingMode === "live" ? (
               <RoomBookingCard room={room} />
             ) : (
-              <OtaReserveCard room={room} />
+              <WhatsAppReserveCard room={room} />
             )}
           </aside>
         </div>

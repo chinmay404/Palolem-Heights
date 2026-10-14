@@ -52,15 +52,15 @@ export function Amenities() {
           <Reveal clip>
             <div className="img-frame relative aspect-[5/4] overflow-hidden rounded-[2px] md:mt-6">
               <Image
-                src="/images/pool-wide.jpg"
-                alt="The private stone-clad pool at Palolem Heights under a woven ceiling"
+                src="/images/premium-room-3.jpg"
+                alt="The dining corner of a suite — glass table and two woven chairs beside the kitchenette"
                 fill
                 sizes="(min-width: 768px) 45vw, 100vw"
                 className="img-zoom photo-grade object-cover"
               />
             </div>
             <p className="label-caps mt-3 text-muted">
-              The pool · private to the house
+              A dining corner in every suite
             </p>
           </Reveal>
           <Reveal delay={0.1}>

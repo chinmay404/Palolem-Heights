@@ -1,6 +1,10 @@
 # archived old site mirror — reference only, never deploy
 Palolem heights old/
 
+# raw photo/drone deliveries — originals stay local, web exports live in web/public
+_media_raw/
+*.zip
+
 # dependencies / builds
 node_modules/
 .next/

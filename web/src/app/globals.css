@@ -311,6 +311,108 @@ p {
   border-color: var(--danger);
 }
 
+/* ── guest stepper: small square hairline buttons, press feedback ── */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-frame);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-ui) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepper:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+}
+
+.stepper:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.stepper:disabled {
+  opacity: 0.3;
+}
+
+/* ── price estimate: arrives once both dates are set ── */
+.estimate {
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ── admin confirmation line: fades in where the action happened ── */
+.admin-flash {
+  transition: opacity var(--dur-ui) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* ── admin tab: underline marks the current section ── */
+.admin-tab {
+  position: relative;
+  padding: 0.9rem 0;
+  color: var(--muted);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.admin-tab:hover,
+.admin-tab[aria-current="page"] {
+  color: var(--ink);
+}
+
+.admin-tab[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1px;
+  background: var(--ink);
+}
+
+/* ── film control: a small translucent chip over moving footage ── */
+.film-toggle {
+  padding: 0.6rem 0.95rem;
+  color: var(--ink-night);
+  background: oklch(0.21 0.028 150 / 0.42);
+  border: 1px solid var(--hairline-night);
+  border-radius: var(--radius-frame);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .film-toggle:hover {
+    background: oklch(0.21 0.028 150 / 0.62);
+  }
+}
+
+.film-toggle:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .film-toggle {
+    background: var(--night);
+    backdrop-filter: none;
+  }
+}
+
 /* ── long-form prose (legal pages, guides) ── */
 .prose-day {
   max-width: 66ch;
@@ -512,7 +614,15 @@ p {
     pointer-events: auto;
   }
 
-  .btn:active:not(:disabled) {
+  .btn:active:not(:disabled),
+  .stepper:active:not(:disabled),
+  .film-toggle:active {
     transform: none;
+  }
+
+  .estimate {
+    @starting-style {
+      transform: none;
+    }
   }
 }

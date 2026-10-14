@@ -57,7 +57,9 @@ export default async function HomePage() {
 
       <HouseIntro />
 
-      <div className="border-t border-hairline py-24 md:py-32">
+      {/* no bottom padding: the Descent ends on a full-bleed film that
+          meets the stone band of the rooms directly */}
+      <div className="border-t border-hairline pt-24 md:pt-32">
         <Descent />
       </div>
 

@@ -57,6 +57,14 @@ Display ceiling 4.25rem (luxury sites sit at 40–64px — big type is mid-marke
 - **Page hero** — inner pages open with breadcrumbs → kicker → title → intro, ivory or photographic (night) register.
 - shadcn/ui pattern: Radix primitives via `radix-ui`, `cn()` in `src/lib/utils.ts`, `components.json`; primitives styled to these tokens, never shadcn defaults.
 
+## Added 2026-10-14
+
+- **Photography:** Oct 2026 pro shoot + DJI stills lead every surface (`aerial-*`, `house-dusk*`, `pool-lamplit*`, `premium-room-*`, `balcony-room-*`, `reception`, `entrance`, `driveway`, `approach`). Raw originals live in `_media_raw/` (gitignored); exports are 2400px mozjpeg q80, metadata (drone GPS) stripped.
+- **Hill film** (`HillFilm`) — the Descent's sea-level finale is a 31s graded drone cut (house → Palolem bay), muted loop, `preload="none"`, plays only while ≥25% on screen, never autoplays under reduced motion; translucent `.film-toggle` chip for pause (WCAG 2.2.2). 1600px / 960px sources via `<source media>`.
+- **WhatsApp reserve card** — room pages reserve by WhatsApp only (no OTA buttons); optional dates + guests are written into the opening message. `.stepper` (scale .94 press) and `.estimate` (`@starting-style` fade).
+- **Admin** — tabbed (`Requests / Rates / Blocked dates`, `.admin-tab`), all on the site tokens. `/admin/rates` rate cards show the live "From ₹ / night" line, dirty-state Save + Undo, and revalidate every page on save.
+- Gotcha: `.field`/`.btn` are unlayered CSS, so they beat Tailwind utilities (which live in `@layer utilities`) — override their padding with `style`, not `pl-*`.
+
 ## Motion
 
 Slow, subtle, felt-not-seen: 300ms–1.1s, `cubic-bezier(0.23,1,0.32,1)`. Hero: word-mask rise + slow zoom-settle. Scroll reveals arm **only after the user's first scroll** (headless renderers/crawlers always see full content); clip-unveils for imagery; no parallax gimmicks, no bounce, no magnetic buttons. Native scrolling only — no smooth-scroll library (Lenis was removed 2026-09-05: it fought skip links, anchors and scroll restoration). Full per-component `prefers-reduced-motion` fallbacks, never a global duration override.

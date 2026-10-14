@@ -10,14 +10,8 @@ type Props = {
 
 // Honest interim state for the booking engine: the real flow sits blurred and
 // inert underneath, this panel says what is happening and hands the guest to
-// the two places they can book right now, with their dates carried along.
+// WhatsApp — the one direct channel — with their dates carried along.
 export function bookingLinks({ checkIn, checkOut, guests = 2, roomName }: Props) {
-  const b = new URL(site.ota.bookingCom);
-  if (checkIn) b.searchParams.set("checkin", checkIn);
-  if (checkOut) b.searchParams.set("checkout", checkOut);
-  b.searchParams.set("group_adults", String(guests));
-  b.searchParams.set("no_rooms", "1");
-
   const when =
     checkIn && checkOut
       ? ` from ${formatDate(checkIn)} to ${formatDate(checkOut)} for ${guests} guest${guests === 1 ? "" : "s"}`
@@ -25,7 +19,7 @@ export function bookingLinks({ checkIn, checkOut, guests = 2, roomName }: Props)
   const wa = whatsappUrl(
     `Hello Palolem Heights! I'd like to reserve${roomName ? ` the ${roomName}` : " a room"}${when}. Is it available?`,
   );
-  return { bookingCom: b.toString(), makeMyTrip: site.ota.makeMyTrip, whatsapp: wa };
+  return { whatsapp: wa };
 }
 
 export function UnderWorkPanel(props: Props) {
@@ -43,9 +37,9 @@ export function UnderWorkPanel(props: Props) {
         Our online booking is being finished.
       </h2>
       <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
-        Until it is live, reserve through the platforms below or message us
-        directly — same rooms, same house, and a person replies on WhatsApp
-        within the hour during the day.
+        Until it is live, reserve with us directly on WhatsApp — send your
+        dates and a person replies within the hour during the day. Same
+        rooms, same house, no platform in between.
       </p>
 
       {hasDates && (
@@ -56,32 +50,14 @@ export function UnderWorkPanel(props: Props) {
         </p>
       )}
 
-      <div className="mt-8 grid gap-3">
-        <a
-          href={links.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-solid w-full"
-        >
-          Reserve on WhatsApp
-        </a>
-        <a
-          href={links.bookingCom}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          className="btn btn-ghost w-full"
-        >
-          Book on Booking.com
-        </a>
-        <a
-          href={links.makeMyTrip}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          className="btn btn-ghost w-full"
-        >
-          Book on MakeMyTrip
-        </a>
-      </div>
+      <a
+        href={links.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-solid mt-8 w-full"
+      >
+        Reserve on WhatsApp
+      </a>
 
       <p className="mt-6 text-xs leading-relaxed text-muted">
         Or call{" "}

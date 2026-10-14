@@ -37,7 +37,7 @@ export function BookingActions({
             type="button"
             disabled={pending}
             onClick={() => act("confirmed")}
-            className="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-ink hover:bg-primary-deep disabled:opacity-50"
+            className="btn btn-solid px-5 py-2.5"
           >
             Confirm
           </button>
@@ -45,7 +45,7 @@ export function BookingActions({
             type="button"
             disabled={pending}
             onClick={() => act("declined")}
-            className="rounded-full border border-danger/50 px-4 py-2 text-xs font-semibold text-danger hover:bg-danger/10 disabled:opacity-50"
+            className="btn btn-ghost px-5 py-2.5 text-danger"
           >
             Decline
           </button>
@@ -56,12 +56,12 @@ export function BookingActions({
           type="button"
           disabled={pending}
           onClick={() => act("cancelled")}
-          className="rounded-full border border-hairline-day px-4 py-2 text-xs text-muted-day hover:border-ink-day/40 disabled:opacity-50"
+          className="btn btn-ghost px-5 py-2.5"
         >
           Cancel booking
         </button>
       )}
-      {pending && <span className="text-xs text-muted-day">Saving…</span>}
+      {pending && <span className="text-xs text-muted">Saving…</span>}
       {error && <span className="text-xs text-danger">{error}</span>}
     </div>
   );

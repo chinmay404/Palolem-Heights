@@ -138,9 +138,9 @@ export async function updateRoomSettings(
     .eq("id", roomTypeId);
   if (error) return { ok: false, error: error.message };
 
-  revalidatePath("/admin");
-  revalidatePath("/rooms");
-  revalidatePath("/");
+  // The rate shows up on the home page, /rooms, each room page, /book, JSON-LD
+  // and llms.txt — refresh every cached page rather than chase the list.
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

@@ -138,11 +138,11 @@ export default async function PlacePage({ params }: { params: Params }) {
 
       <section className="relative h-[50vh] min-h-[320px] overflow-hidden">
         <Image
-          src="/images/facade.jpg"
-          alt="The Palolem Heights house — your base for all of it"
+          src="/images/aerial-house-canopy.jpg"
+          alt="The Palolem Heights house from the air among the palms — your base for all of it"
           fill
           sizes="100vw"
-          className="photo-grade object-cover object-[50%_40%]"
+          className="photo-grade object-cover object-[50%_50%]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0">

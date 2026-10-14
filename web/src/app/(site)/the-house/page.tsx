@@ -13,20 +13,31 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Inside Palolem Heights: a family-run house of ten suites above Palolem Beach with a private stone-clad pool, a kitchenette in every room, continental breakfast and free parking.",
   path: "/the-house",
-  image: "/images/facade.jpg",
-  imageAlt: "The Palolem Heights house above the trees of Nagarcem",
+  image: "/images/house-dusk.jpg",
+  imageAlt: "The Palolem Heights house at dusk, every balcony lit",
 });
 
 const CHAPTERS = [
   {
-    kicker: "The pool",
-    title: "Stone walls, a woven roof, nobody you don't know.",
+    kicker: "Arriving",
+    title: "A front desk, and a person behind it.",
     body: [
-      "The pool sits inside the house — stone-clad walls, a pebble border, a bamboo-and-timber ceiling that keeps the sun off at noon and holds the lamplight at night. It is used only by guests, which in practice means you will often have it to yourself.",
+      "Come up the drive, past the palms in pots, and the glass door opens onto a small bright reception with a window on the garden. Check-in runs from noon until eleven at night.",
+      "Arriving late from the airport? Send us your time on WhatsApp so someone is ready for you.",
+    ],
+    image: "/images/reception.jpg",
+    alt: "The reception at Palolem Heights — a white desk, a window onto the garden, a host at work",
+    aspect: "aspect-[3/2]",
+  },
+  {
+    kicker: "The pool",
+    title: "Stone walls, a timber roof, nobody you don't know.",
+    body: [
+      "The pool sits inside the house — stone-clad walls, a pebble border, a timber ceiling that keeps the sun off at noon and holds the lamplight at night. It is used only by guests, which in practice means you will often have it to yourself.",
       "In season we light it in the evenings. It is not heated and never needs to be.",
     ],
-    image: "/images/pool-wide.jpg",
-    alt: "The private stone-clad pool under a woven ceiling at Palolem Heights",
+    image: "/images/pool-lamplit-2.jpg",
+    alt: "The private stone-clad pool at Palolem Heights, lamplit under its timber ceiling",
     aspect: "aspect-[5/4]",
   },
   {
@@ -36,8 +47,8 @@ const CHAPTERS = [
       "Every suite has a kitchenette along one wall: hob, kettle, sink, fridge, cupboards with the basics, and a dining table to eat at. Guests use it for breakfast eggs, midnight chai, the mangoes from Chaudi market and the prawns they bought off the boat.",
       "It is why people stay a fortnight here rather than three nights. A week in a room is a visit; a week with a kitchen is a life.",
     ],
-    image: "/images/room-premium-5.jpg",
-    alt: "A Premium Room at Palolem Heights with the kitchenette, dining chairs and bed in one calm space",
+    image: "/images/premium-room-4.jpg",
+    alt: "A suite kitchenette at Palolem Heights — counter and sink under a window onto the trees, dining table beside it",
     aspect: "aspect-[3/2]",
   },
   {
@@ -46,8 +57,8 @@ const CHAPTERS = [
     body: [
       "Toast, eggs the way you like them, fruit, tea and coffee — brought when you are actually up, not at a fixed hour. It is simple on purpose; the beach shacks do the big lunches.",
     ],
-    image: "/images/room-balcony-6.jpg",
-    alt: "A Premium Room with Balcony at Palolem Heights — bed, wardrobe and kitchenette",
+    image: "/images/premium-room-3.jpg",
+    alt: "The dining corner of a suite — glass table and two woven chairs, set for breakfast",
     aspect: "aspect-[3/2]",
   },
 ];
@@ -64,11 +75,14 @@ const FACTS = [
 ];
 
 const GALLERY = [
-  { src: "/images/facade.jpg", alt: "The white four-storey house with its balconies among the trees" },
-  { src: "/images/pool-wide.jpg", alt: "The private pool with stone walls and pebble border" },
+  { src: "/images/aerial-house-corner.jpg", alt: "The house from the air — red roof, white balconies, palms on every side" },
+  { src: "/images/pool-lamplit.jpg", alt: "The private pool with stone walls and pebble border, lamplit" },
+  { src: "/images/entrance.jpg", alt: "The glass entrance to reception, palms in pots either side" },
+  { src: "/images/premium-room-1.jpg", alt: "Premium Room — the bed, wardrobe and kitchenette in one calm space" },
+  { src: "/images/balcony-room-1.jpg", alt: "Premium Room with Balcony — the bed and the open balcony doors" },
+  { src: "/images/house-dusk-2.jpg", alt: "The house at dusk, balconies lit" },
   { src: "/images/sign-lamplight.jpg", alt: "The Palolem Heights sign in lamplight on the stone wall" },
-  { src: "/images/room-premium-1.jpg", alt: "Premium Room — wide view of the suite" },
-  { src: "/images/room-balcony-4.jpg", alt: "Premium Room with Balcony — the suite opened to the outside" },
+  { src: "/images/driveway.jpg", alt: "The drive along the side of the house after rain, planted with palms" },
   { src: "/images/surroundings-hills.jpg", alt: "The green hills of Canacona above the house" },
 ];
 
@@ -81,9 +95,9 @@ export default function TheHousePage() {
         intro="Ten suites, one pool, a kitchen in every room and a family that runs it. This is what you are booking."
         crumbs={[{ name: "The house", path: "/the-house" }]}
         image={{
-          src: "/images/facade.jpg",
-          alt: "The Palolem Heights house among the trees of Nagarcem, Palolem",
-          position: "50% 40%",
+          src: "/images/house-dusk.jpg",
+          alt: "The Palolem Heights house at dusk, every balcony lit, palms either side",
+          position: "50% 38%",
         }}
       />
 
@@ -125,6 +139,20 @@ export default function TheHousePage() {
           </section>
         ))}
       </div>
+
+      {/* from above: the house in its canopy, full-bleed */}
+      <figure className="relative h-[62vh] min-h-[360px] overflow-hidden bg-night">
+        <Image
+          src="/images/aerial-house-canopy.jpg"
+          alt="Palolem Heights from the air — the white house with its red roof in a sea of palms and forest"
+          fill
+          sizes="100vw"
+          className="photo-grade object-cover"
+        />
+        <figcaption className="label-caps absolute bottom-0 left-0 right-0 bg-gradient-to-t from-night/70 to-transparent px-5 pb-6 pt-16 text-ink-night/85 sm:px-10">
+          From above · the house on the rise at Nagarcem, a kilometre up from the sand
+        </figcaption>
+      </figure>
 
       {/* facts */}
       <section className="border-y border-hairline bg-surface">

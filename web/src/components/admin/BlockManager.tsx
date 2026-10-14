@@ -56,14 +56,14 @@ export function BlockManager({
     <div>
       <form
         onSubmit={submit}
-        className="grid gap-3 rounded-xl border border-hairline-day p-4 sm:grid-cols-[1fr_auto_auto_1fr_auto]"
+        className="grid gap-4 rounded-[2px] border border-hairline bg-bg p-5 sm:grid-cols-[1fr_auto_auto_1fr_auto] sm:p-6"
       >
-        <label className="block text-xs">
-          <span className="text-muted-day">Applies to</span>
+        <label className="block">
+          <span className="label-caps block text-muted">Applies to</span>
           <select
             value={roomTypeId}
             onChange={(e) => setRoomTypeId(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-hairline-day bg-transparent px-2.5 py-2 text-sm text-ink-day"
+            className="field mt-2 text-sm"
           >
             <option value="">Whole property</option>
             {rooms.map((r) => (
@@ -73,49 +73,49 @@ export function BlockManager({
             ))}
           </select>
         </label>
-        <label className="block text-xs">
-          <span className="text-muted-day">From (incl.)</span>
+        <label className="block">
+          <span className="label-caps block text-muted">From (incl.)</span>
           <input
             required
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="mt-1 rounded-lg border border-hairline-day bg-transparent px-2.5 py-2 text-sm text-ink-day"
+            className="field mt-2 text-sm"
           />
         </label>
-        <label className="block text-xs">
-          <span className="text-muted-day">To (incl.)</span>
+        <label className="block">
+          <span className="label-caps block text-muted">To (incl.)</span>
           <input
             type="date"
             value={endDate}
             min={startDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="mt-1 rounded-lg border border-hairline-day bg-transparent px-2.5 py-2 text-sm text-ink-day"
+            className="field mt-2 text-sm"
           />
         </label>
-        <label className="block text-xs">
-          <span className="text-muted-day">Reason (optional)</span>
+        <label className="block">
+          <span className="label-caps block text-muted">Reason (optional)</span>
           <input
             value={reason}
             maxLength={300}
             onChange={(e) => setReason(e.target.value)}
             placeholder="maintenance, OTA booking…"
-            className="mt-1 w-full rounded-lg border border-hairline-day bg-transparent px-2.5 py-2 text-sm text-ink-day placeholder:text-muted-day/60"
+            className="field mt-2 text-sm placeholder:text-muted/60"
           />
         </label>
         <button
           type="submit"
           disabled={pending || !startDate}
-          className="self-end rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-ink hover:bg-primary-deep disabled:opacity-50"
+          className="btn btn-solid self-end px-6"
         >
           Block dates
         </button>
       </form>
       {error && <p className="mt-2 text-xs text-danger">{error}</p>}
 
-      <ul className="mt-4 divide-y divide-hairline-day">
+      <ul className="mt-4 divide-y divide-hairline">
         {blocks.length === 0 && (
-          <li className="py-3 text-sm text-muted-day">
+          <li className="py-3 text-sm text-muted">
             No blocked dates. Use blocks for maintenance or OTA bookings so the
             website can't double-sell those nights.
           </li>
@@ -129,7 +129,7 @@ export function BlockManager({
               <strong>{roomName(b.room_type_id)}</strong> ·{" "}
               {formatDateShort(b.start_date)} → {formatDateShort(b.end_date)}
               {b.reason ? (
-                <span className="text-muted-day"> · {b.reason}</span>
+                <span className="label-caps block text-muted"> · {b.reason}</span>
               ) : null}
             </span>
             <button
@@ -140,7 +140,7 @@ export function BlockManager({
                   await removeBlockedDates(b.id);
                 })
               }
-              className="text-xs text-danger hover:underline disabled:opacity-50"
+              className="label-caps nav-link text-danger disabled:opacity-50"
             >
               Remove
             </button>

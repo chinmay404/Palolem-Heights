@@ -17,7 +17,7 @@ export function CtaBand() {
             <p className="mt-5 max-w-md text-[0.9375rem] text-muted-night">
               {bookingMode === "live"
                 ? "Request your stay online and we confirm personally within 24 hours — or just message us, the kettle's already on."
-                : "Message us and a person confirms within the hour by day — or reserve on Booking.com or MakeMyTrip. Direct booking here is coming soon."}
+                : "Message us your dates on WhatsApp and a person confirms within the hour by day. Breakfast included, pay at the property."}
             </p>
           </Reveal>
           <Reveal delay={0.12}>

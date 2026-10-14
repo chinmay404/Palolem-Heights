@@ -17,11 +17,11 @@ type RoomRow = {
   sort_order: number;
 };
 
-// Photos ship in code (new ones land here before the DB row is updated);
-// the DB list leads, code images that it lacks are appended.
+// Photos ship in code and the code order is curated (lead image first), so
+// code leads; any DB-only images are appended.
 function mergeImages(slug: string, dbImages: string[]) {
   const code = fallbackRooms.find((r) => r.slug === slug)?.images ?? [];
-  return [...dbImages, ...code.filter((i) => !dbImages.includes(i))];
+  return [...code, ...dbImages.filter((i) => !code.includes(i))];
 }
 
 function toRoomType(row: RoomRow): RoomType {

@@ -11,11 +11,11 @@ export function HouseIntro() {
         <Reveal clip className="md:col-span-5">
           <div className="img-frame relative aspect-[4/5] overflow-hidden rounded-[2px]">
             <Image
-              src="/images/facade.jpg"
-              alt="The Palolem Heights house — four storeys of balconies above the trees of Nagarcem"
+              src="/images/aerial-house-front.jpg"
+              alt="The Palolem Heights house from the air — four storeys of balconies under a red roof, wrapped in palms"
               fill
               sizes="(min-width: 768px) 40vw, 100vw"
-              className="img-zoom photo-grade object-cover object-[50%_35%]"
+              className="img-zoom photo-grade object-cover object-[46%_50%]"
             />
           </div>
         </Reveal>
