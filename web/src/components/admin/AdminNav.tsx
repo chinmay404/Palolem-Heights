@@ -12,7 +12,10 @@ const tabs = [
 export function AdminNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Admin sections" className="flex gap-8 overflow-x-auto">
+    <nav
+      aria-label="Admin sections"
+      className="flex gap-8 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
       {tabs.map((t) => (
         <Link
           key={t.href}
