@@ -42,3 +42,10 @@ export const metaPixelId =
   process.env.NODE_ENV === "production"
     ? (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1598701578704260")
     : "";
+
+// Google Tag Manager container. Off under `next dev`, like the pixel; set the
+// env var to "" to turn it off in a deployment.
+export const gtmId =
+  process.env.NODE_ENV === "production"
+    ? (process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-53JXWFP2")
+    : "";

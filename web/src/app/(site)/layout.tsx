@@ -3,7 +3,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ReserveBar } from "@/components/layout/ReserveBar";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
-import { metaPixelId } from "@/lib/env";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
+import { metaPixelId, gtmId } from "@/lib/env";
 
 export default function SiteLayout({
   children,
@@ -30,6 +31,7 @@ export default function SiteLayout({
       <Footer />
       <ReserveBar />
       <MetaPixel pixelId={metaPixelId} />
+      <GoogleTagManager containerId={gtmId} />
     </Providers>
   );
 }
