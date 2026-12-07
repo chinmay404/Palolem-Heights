@@ -24,8 +24,8 @@ export const faqs: Faq[] = [
   },
   {
     group: "Booking",
-    q: "Do you take children? Extra beds?",
-    a: "Families are welcome. Rooms are set up for two adults; tell us in the request if a small child is coming and we will arrange what is needed. The pool is not lifeguarded, so children should be supervised there.",
+    q: "Do you have family rooms? Do you take children?",
+    a: "Families are welcome. Each suite is set up for two adults, and larger families can take two suites; tell us in the request if a small child is coming and we will arrange what is needed. The pool is not lifeguarded, so children should be supervised there.",
   },
   {
     group: "The rooms",

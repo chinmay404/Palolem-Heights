@@ -8,6 +8,7 @@ import { ExploreTeaser } from "@/components/sections/ExploreTeaser";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { ReviewsBand } from "@/components/sections/ReviewsBand";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { StayInSouthGoa } from "@/components/sections/StayInSouthGoa";
 import { getRoomTypes } from "@/lib/data/rooms";
 import { distances } from "@/content/site";
 import { hotelJsonLd } from "@/lib/seo";
@@ -66,6 +67,7 @@ export default async function HomePage() {
       <RoomsTeaser rooms={rooms} />
       <Amenities />
       <ExploreTeaser />
+      <StayInSouthGoa rooms={rooms} />
       <FaqTeaser />
       <ReviewsBand />
       <CtaBand />
