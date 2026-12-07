@@ -67,7 +67,7 @@ export default async function HomePage() {
       <RoomsTeaser rooms={rooms} />
       <Amenities />
       <ExploreTeaser />
-      <StayInSouthGoa rooms={rooms} />
+      <StayInSouthGoa />
       <FaqTeaser />
       <ReviewsBand />
       <CtaBand />
